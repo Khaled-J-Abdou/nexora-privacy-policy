@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Deletion Request - Nexora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #0F2027 0%, #203A43 50%, #2C5364 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #00BFA6;
+        }
+        
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #00BFA6;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        h1 {
+            color: #2C5364;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+        }
+        
+        h2 {
+            color: #00BFA6;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            border-left: 4px solid #00BFA6;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #2C5364;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .form-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #00BFA6;
+            margin: 30px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2C5364;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #00BFA6;
+        }
+        
+        .btn {
+            background: #00BFA6;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background: #00A693;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .warning-box h3 {
+            color: #856404;
+            margin-top: 0;
+        }
+        
+        .warning-box p {
+            color: #856404;
+            margin-bottom: 0;
+        }
+        
+        .contact-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #00BFA6;
+            margin-top: 30px;
+        }
+        
+        .last-updated {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .highlight {
+            background: rgba(0, 191, 166, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .logo {
+                font-size: 2em;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Nexora</div>
+            <div class="subtitle">Data Deletion Request</div>
+        </div>
+        
+        <h1>حذف بيانات المستخدم / Data Deletion Request</h1>
+        
+        <p><strong>Effective Date:</strong> <span id="current-date"></span></p>
+        
+        <div class="warning-box">
+            <h3>⚠️ Important Notice</h3>
+            <p><strong>This form is specifically for users who have connected their Facebook account to Nexora.</strong> If you delete your data through this form, we will remove all information associated with your Facebook account from our systems.</p>
+        </div>
+
+        <h2>What Data Will Be Deleted?</h2>
+        
+        <p>When you request data deletion, we will remove the following information associated with your Facebook account:</p>
+        
+        <ul>
+            <li><span class="highlight">Profile Information:</span> Facebook profile picture, name, and basic profile data</li>
+            <li><span class="highlight">Authentication Data:</span> Facebook login tokens and authentication records</li>
+            <li><span class="highlight">App Usage Data:</span> Data related to your Facebook-connected account usage</li>
+            <li><span class="highlight">Shared Content:</span> Any content shared through Facebook integration</li>
+        </ul>
+
+        <h2>Important Information</h2>
+        
+        <div class="warning-box">
+            <h3>🔒 Data Deletion Process</h3>
+            <ul>
+                <li><strong>Processing Time:</strong> Your request will be processed within 30 days</li>
+                <li><strong>Irreversible:</strong> Once deleted, your Facebook-connected data cannot be recovered</li>
+                <li><strong>App Access:</strong> You may need to re-authenticate with Facebook if you want to use Facebook features again</li>
+                <li><strong>Other Data:</strong> This only affects Facebook-connected data, not other account data</li>
+            </ul>
+        </div>
+
+        <h2>Submit Data Deletion Request</h2>
+        
+        <div class="form-container">
+            <form id="deletionForm" onsubmit="submitRequest(event)">
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="facebookId">Facebook User ID (Optional)</label>
+                    <input type="text" id="facebookId" name="facebookId" placeholder="Your Facebook User ID (if known)">
+                    <small style="color: #666; font-size: 14px;">You can find this in your Facebook profile URL or app settings</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reason">Reason for Deletion (Optional)</label>
+                    <select id="reason" name="reason">
+                        <option value="">Select a reason (optional)</option>
+                        <option value="privacy">Privacy concerns</option>
+                        <option value="no_longer_using">No longer using the app</option>
+                        <option value="account_deletion">Deleting Facebook account</option>
+                        <option value="other">Other reason</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="additionalInfo">Additional Information (Optional)</label>
+                    <textarea id="additionalInfo" name="additionalInfo" rows="4" placeholder="Please provide any additional details about your request..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="confirm" name="confirm" required>
+                        I understand that this action is irreversible and will delete all Facebook-connected data associated with my account.
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn">Submit Data Deletion Request</button>
+            </form>
+        </div>
+
+        <h2>Alternative Methods</h2>
+        
+        <p>You can also request data deletion through:</p>
+        
+        <ul>
+            <li><strong>Email:</strong> Send a request to privacy@nexora.com with the subject "Data Deletion Request"</li>
+            <li><strong>In-App:</strong> Contact us through the app's support feature</li>
+            <li><strong>Direct Contact:</strong> Use the contact information below</li>
+        </ul>
+
+        <h2>What Happens Next?</h2>
+        
+        <ol>
+            <li><strong>Confirmation:</strong> You'll receive an email confirmation within 24 hours</li>
+            <li><strong>Verification:</strong> We may contact you to verify your identity</li>
+            <li><strong>Processing:</strong> Your data will be deleted within 30 days</li>
+            <li><strong>Completion:</strong> You'll receive a final confirmation when the process is complete</li>
+        </ol>
+
+        <h2>Facebook Data Deletion URL Compliance</h2>
+        
+        <p>This page complies with Facebook's data deletion URL requirements for apps using Facebook Login. When users delete their Facebook account, they can use this URL to request deletion of their data from our application.</p>
+        
+        <p><strong>Facebook App ID:</strong> 2254281031759437</p>
+        <p><strong>Data Deletion URL:</strong> <span id="current-url"></span></p>
+
+        <div class="contact-info">
+            <h2>Contact Information</h2>
+            <p>If you have questions about this data deletion process, please contact us:</p>
+            <ul>
+                <li><strong>Email:</strong> privacy@nexora.com</li>
+                <li><strong>Subject Line:</strong> Data Deletion Request</li>
+                <li><strong>Response Time:</strong> Within 24 hours</li>
+            </ul>
+        </div>
+
+        <div class="last-updated">
+            <p>This Data Deletion Request page was last updated on <span id="last-updated"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Set current date
+        const currentDate = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        document.getElementById('current-date').textContent = currentDate;
+        document.getElementById('last-updated').textContent = currentDate;
+        
+        // Set current URL
+        document.getElementById('current-url').textContent = window.location.href;
+        
+        function submitRequest(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Simulate form submission (replace with actual backend integration)
+            alert('Data deletion request submitted successfully! You will receive a confirmation email within 24 hours.');
+            
+            // Reset form
+            event.target.reset();
+            
+            // In a real implementation, you would send this data to your backend
+            console.log('Data deletion request:', data);
+        }
+    </script>
+</body>
+</html>
